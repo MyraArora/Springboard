@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Springboard — The Common App for Student Competitions & Honors</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"DM Sans"', 'sans-serif'],
+            condensedSerif: ['"Times New Roman MT Condensed"', '"Instrument Serif"', '"Times New Roman"', 'serif'],
+          },
+          colors: {
+            coral: '#E5383B',
+            mint: '#F2F8F1',
+            aqua: '#A8D5D8',
+            slate: '#3D6E8E',
+            navy: '#162C46',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* ===================================================================== */
+    /* 1. LOCKED, NON-SCROLLING CRUMPLED CHECK-GRID PAPER BACKGROUND         */
+    /* ===================================================================== */
+    .fixed-paper-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: #FAFDF9;
+      background-image:
+        /* Simulated crumpled paper creases & light pockets */
+        radial-gradient(ellipse at 20% 18%, rgba(255, 255, 255, 0.94) 0%, rgba(242, 248, 241, 0.35) 45%, rgba(22, 44, 70, 0.045) 100%),
+        linear-gradient(132deg, rgba(255, 255, 255, 0.75) 12%, rgba(168, 213, 216, 0.16) 36%, rgba(255, 255, 255, 0.88) 52%, rgba(22, 44, 70, 0.05) 70%, rgba(255, 255, 255, 0.8) 100%),
+        linear-gradient(48deg, rgba(22, 44, 70, 0.035) 0%, rgba(255, 255, 255, 0.65) 44%, rgba(168, 213, 216, 0.14) 76%, rgba(255, 255, 255, 0.85) 100%),
+        /* Crisp notebook check-grid lines */
+        linear-gradient(to right, rgba(61, 110, 142, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(61, 110, 142, 0.14) 1px, transparent 1px),
+        /* External crumpled check-grid image layer */
+        url('https://img.magnific.com/free-vector/crumpled-white-paper-sheet-with-check-grid-lines_107791-34762.jpg?semt=ais_hybrid&w=740&q=80');
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px, 26px 26px, cover;
+      background-position: center center;
+      background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: #162C46;
+      background: transparent;
+      overflow-x: hidden;
+    }
+
+    /* ===================================================================== */
+    /* 2. EDITORIAL TYPOGRAPHY & REFERENCE-STYLE HIGHLIGHTER BLOCKS          */
+    /* ===================================================================== */
+    .editorial-italic {
+      font-family: 'Times New Roman MT Condensed', 'Times New Roman', 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-stretch: condensed;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      display: inline-block;
+      transform: scaleX(0.86);
+      transform-origin: left center;
+      line-height: 0.94;
+    }
+
+    /* Solid rectangular marker bar behind tall condensed italic serif */
+    .marker-block {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+      padding: 0 0.28em 0 0.16em;
+    }
+    .marker-block::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0.08em;
+      top: 14%;
+      bottom: 10%;
+      background-color: #A8D5D8;
+      z-index: -1;
+    }
+    .marker-block-coral::before {
+      background-color: #E5383B;
+    }
+    .marker-block-mint::before {
+      background-color: #F2F8F1;
+    }
+
+    /* Digital text-selection highlight box with corner handles (from Ref #2) */
+    .scrapbook-select {
+      position: relative;
+      display: inline-block;
+      background-color: rgba(168, 213, 216, 0.5);
+      border-left: 2px solid #3D6E8E;
+      border-right: 2px solid #3D6E8E;
+      padding: 0 6px;
+      margin: 0 2px;
+    }
+    .scrapbook-select::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: -5px;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: #3D6E8E;
+    }
+    .scrapbook-select::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      right: -5px;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: #3D6E8E;
+    }
+
+    /* Dashed red spellcheck editorial underline (from Ref #2) */
+    .spellcheck-underline {
+      text-decoration: underline;
+      text-decoration-style: dashed;
+      text-decoration-color: #E5383B;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 2px;
+    }
+
+    /* Custom sleek scrollbar inside the interactive phone screen */
+    .phone-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .phone-scroll::-webkit-scrollbar-track {
+      background: rgba(22, 44, 70, 0.05);
+    }
+    .phone-scroll::-webkit-scrollbar-thumb {
+      background: rgba(61, 110, 142, 0.45);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#A8D5D8] selection:text-[#162C46]">
+
+  <!-- Viewport-locked non-scrolling paper background -->
+  <div class="fixed-paper-bg" aria-hidden="true"></div>
+
+  <!-- Minimal Sticky Header -->
+  <header class="sticky top-0 z-50 bg-[#F2F8F1]/85 backdrop-blur-md border-b border-[#162C46]/12">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 h-18 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-[#162C46] text-[#F2F8F1] flex items-center justify-center font-bold text-sm group-hover:bg-[#E5383B] transition-colors">
+          S
+        </span>
+        <span class="font-bold text-xl tracking-tight text-[#162C46]">Springboard</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-[#162C46]/80">
+        <a href="#engine" class="hover:text-[#E5383B] transition-colors">How It Works</a>
+        <a href="#bottleneck" class="hover:text-[#E5383B] transition-colors">Why Springboard</a>
+        <a href="#vault" class="hover:text-[#E5383B] transition-colors">The Database</a>
+      </nav>
+
+      <a href="#waitlist" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E5383B] hover:bg-[#cf2d30] text-[#F2F8F1] font-bold text-xs sm:text-sm shadow-sm transition-all">
+        <span>Get Early Access</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: HERO (TRANSPARENT OVER FIXED PAPER TEXTURE)                -->
+  <!-- 2/3 Left Main Header Text + 1/3 Right Tactile Editorial Dossier       -->
+  <!-- ===================================================================== -->
+  <section class="relative bg-transparent pt-20 pb-28 lg:pt-28 lg:pb-36">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- LEFT 2/3 (8 of 12 cols): Main Header Text -->
+        <div class="lg:col-span-8 space-y-8">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#F2F8F1] border border-[#162C46]/15 text-xs font-bold text-[#162C46] shadow-2xs">
+            <span class="w-2 h-2 rounded-full bg-[#E5383B]"></span>
+            <span>The Common App for High School Competitions &amp; Honors</span>
+          </div>
+
+          <!-- Reference Image 2 Stacked Font-Switch + Rectangular Highlighter Block -->
+          <h1 class="font-sans font-bold text-5xl sm:text-6xl lg:text-[4.35rem] leading-[1.03] tracking-[-0.035em] text-[#162C46]">
+            stop applying to
+            <span class="block mt-1">
+              <span class="marker-block">
+                <span class="editorial-italic text-6xl sm:text-7xl lg:text-[5.4rem] text-[#162C46]">
+                  everything.
+                </span>
+              </span>
+            </span>
+          </h1>
+
+          <!-- Editorial subcopy with scrapbook text-selection & dashed red underline -->
+          <p class="text-base sm:text-xl text-[#162C46]/85 leading-relaxed max-w-2xl font-normal">
+            Go from <span class="scrapbook-select font-medium text-[#162C46]">scattered tabs &amp; copy-paste fatigue</span> to <span class="spellcheck-underline font-bold text-[#162C46]">non-random odds</span>. Springboard filters 300+ vetted contests for strict eligibility, ranks where your work actually wins, and rewrites your portfolio for every rubric.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#engine" class="px-7 py-4 rounded-xl bg-[#E5383B] hover:bg-[#cf2d30] text-[#F2F8F1] font-bold text-sm shadow-md shadow-[#E5383B]/15 transition-all">
+              Explore the Engine ↓
+            </a>
+            <a href="#waitlist" class="px-7 py-4 rounded-xl bg-[#F2F8F1] hover:bg-[#A8D5D8]/45 text-[#162C46] border-2 border-[#162C46] font-bold text-sm transition-all">
+              Request Beta Access
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT 1/3 (4 of 12 cols): Tactile Editorial Match Ticket Visual -->
+        <div class="lg:col-span-4">
+          <div class="relative max-w-sm mx-auto lg:max-w-none">
+            <!-- Offset Aqua Backing Card -->
+            <div class="absolute -inset-2.5 rounded-2xl bg-[#A8D5D8] border-2 border-[#162C46] rotate-2 pointer-events-none"></div>
+
+            <!-- Main Match Ticket Dossier -->
+            <div class="relative rounded-2xl bg-[#F2F8F1] border-2 border-[#162C46] p-6 shadow-lg space-y-5">
+              <div class="flex items-center justify-between border-b-2 border-[#162C46] pb-3">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-[#3D6E8E]">Dossier № 042</span>
+                  <h2 class="font-bold text-base text-[#162C46]">Funnel Summary</h2>
+                </div>
+                <span class="px-2.5 py-1 rounded bg-[#E5383B] text-[#F2F8F1] text-[10px] font-bold uppercase tracking-wider -rotate-2">
+                  Vetted
+                </span>
+              </div>
+
+              <!-- Funnel Steps -->
+              <div class="space-y-3">
+                <div class="p-3.5 rounded-xl bg-white border border-[#162C46]/15 flex items-center justify-between">
+                  <div>
+                    <span class="text-[10px] font-bold uppercase text-[#3D6E8E]">Raw Index</span>
+                    <p class="font-bold text-sm text-[#162C46]">Global &amp; Local Contests</p>
+                  </div>
+                  <span class="font-bold text-lg text-[#162C46]">299</span>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-white border border-[#162C46]/15 flex items-center justify-between">
+                  <div>
+                    <span class="text-[10px] font-bold uppercase text-[#3D6E8E]">Hard Eligibility Gate</span>
+                    <p class="font-bold text-sm text-[#162C46]">Age · Region · Grade</p>
+                  </div>
+                  <span class="font-bold text-lg text-[#3D6E8E]">42</span>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-[#162C46] text-[#F2F8F1] flex items-center justify-between">
+                  <div>
+                    <span class="text-[10px] font-bold uppercase text-[#A8D5D8]">High-Yield Matches</span>
+                    <p class="font-bold text-sm">Non-Random Win Fit</p>
+                  </div>
+                  <span class="font-bold text-lg text-[#E5383B]">14</span>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-dashed border-[#162C46]/25 flex items-center justify-between text-[11px] font-bold text-[#162C46]">
+                <span>1 Master Vault</span>
+                <span class="text-[#E5383B]">Quick-Apply Ready ✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: HOW THE ENGINE WORKS (SOLID DEEP NAVY #162C46)             -->
+  <!-- Left: Interactive Phone Screen Frame | Right: 3-Step Engine Process   -->
+  <!-- ===================================================================== -->
+  <section id="engine" class="relative bg-[#162C46] text-[#F2F8F1] py-24 sm:py-32 border-y-2 border-[#162C46]">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
+
+        <!-- LEFT: INTERACTIVE PHONE SCREEN FRAME (6 cols) -->
+        <div class="lg:col-span-6 flex justify-center lg:justify-start">
+          <!-- Phone Hardware Bezel -->
+          <div class="w-full max-w-[390px] rounded-[2.75rem] bg-[#0e1d30] p-3.5 border-[3px] border-[#3D6E8E] shadow-2xl">
+            <!-- Inner Screen -->
+            <div class="rounded-[2.1rem] bg-[#F2F8F1] text-[#162C46] overflow-hidden flex flex-col h-[640px] border border-[#162C46]/20">
+
+              <!-- Phone Status Bar & Dynamic Island -->
+              <div class="bg-[#162C46] text-[#F2F8F1] px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-bold">
+                <span>9:41</span>
+                <div class="w-20 h-4 rounded-full bg-[#091320]"></div>
+                <span>5G · 100%</span>
+              </div>
+
+              <!-- Sample Applicant & Project Header -->
+              <div class="bg-[#162C46] text-[#F2F8F1] px-5 pt-2 pb-4 border-b border-[#3D6E8E]/40">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-[#A8D5D8] text-[#162C46] font-bold text-xs flex items-center justify-center">
+                      AM
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold leading-tight">Aarav Mehta · Grade 11</p>
+                      <p class="text-[10px] text-[#A8D5D8]">New Delhi · Age 16 · Solo/Team</p>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-[#3D6E8E] text-[10px] font-bold">Vault Active</span>
+                </div>
+
+                <!-- Sample Project Pill -->
+                <div class="mt-3 p-2.5 rounded-xl bg-[#F2F8F1]/10 border border-[#A8D5D8]/25">
+                  <span class="text-[9px] font-bold uppercase tracking-wider text-[#A8D5D8] block">Selected Master Artifact</span>
+                  <p class="text-xs font-bold text-[#F2F8F1] truncate">LumenSight — Edge-AI Retinal Screening</p>
+                </div>
+
+                <!-- Switchable Phone Tabs -->
+                <div class="grid grid-cols-2 gap-2 mt-3.5 bg-[#0e1d30] p-1 rounded-xl">
+                  <button id="phone-tab-matches" onclick="switchPhoneTab('matches')" class="py-2 px-3 rounded-lg text-xs font-bold bg-[#E5383B] text-[#F2F8F1] transition-all">
+                    Matches (299 → 14)
+                  </button>
+                  <button id="phone-tab-quickapply" onclick="switchPhoneTab('quickapply')" class="py-2 px-3 rounded-lg text-xs font-bold text-[#F2F8F1]/75 hover:text-[#F2F8F1] transition-all">
+                    Quick-Apply ✦
+                  </button>
+                </div>
+              </div>
+
+              <!-- ========================================================= -->
+              <!-- PHONE TAB 1: SCROLLABLE CATEGORIZED OPPORTUNITY LIST      -->
+              <!-- ========================================================= -->
+              <div id="phone-view-matches" class="flex-1 overflow-y-auto phone-scroll p-4 space-y-3.5 bg-[#F2F8F1]">
+                <div class="flex items-center justify-between text-[11px] font-bold text-[#3D6E8E] px-1">
+                  <span>Ranked by Non-Random Win Fit</span>
+                  <span>Scroll ↓</span>
+                </div>
+
+                <!-- CATEGORY 1: PERFECT FIT -->
+                <div class="space-y-2.5">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-[#A8D5D8] text-[#162C46] text-[10px] font-bold uppercase tracking-wider">Perfect Fit</span>
+                    <span class="text-[10px] font-semibold text-[#162C46]/65">High rubric &amp; region alignment</span>
+                  </div>
+
+                  <!-- Card 1 -->
+                  <div class="p-3.5 rounded-2xl bg-white border-2 border-[#162C46] shadow-2xs space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <span class="text-[10px] font-bold text-[#3D6E8E]">STEM Research · National</span>
+                        <h4 class="font-bold text-sm text-[#162C46] leading-snug">IRIS National Science Fair</h4>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-full bg-[#A8D5D8] text-[#162C46] text-[11px] font-bold shrink-0">91% Fit</span>
+                    </div>
+                    <p class="text-[11px] text-[#162C46]/80 leading-relaxed">
+                      Matches clinical validation metrics &amp; offline hardware prototype criteria.
+                    </p>
+                    <div class="pt-1 flex items-center justify-between">
+                      <span class="text-[10px] font-bold text-[#162C46]/70">✓ Eligible (Grades 9–12 · India)</span>
+                      <button onclick="launchQuickApply('iris')" class="px-2.5 py-1 rounded-lg bg-[#E5383B] hover:bg-[#cf2d30] text-[#F2F8F1] text-[11px] font-bold transition-colors">
+                        Quick-Apply →
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Card 2 -->
+                  <div class="p-3.5 rounded-2xl bg-white border border-[#162C46]/20 shadow-2xs space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <span class="text-[10px] font-bold text-[#3D6E8E]">AI &amp; Social Good · National</span>
+                        <h4 class="font-bold text-sm text-[#162C46] leading-snug">India AI Impact Festival</h4>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-full bg-[#A8D5D8] text-[#162C46] text-[11px] font-bold shrink-0">88% Fit</span>
+                    </div>
+                    <p class="text-[11px] text-[#162C46]/80 leading-relaxed">
+                      Rubric weights rural healthcare deployment (40%) + edge efficiency (30%).
+                    </p>
+                    <div class="pt-1 flex items-center justify-between">
+                      <span class="text-[10px] font-bold text-[#162C46]/70">✓ Eligible (Age 13–18 · India)</span>
+                      <button onclick="launchQuickApply('india_ai')" class="px-2.5 py-1 rounded-lg bg-[#162C46] hover:bg-[#E5383B] text-[#F2F8F1] text-[11px] font-bold transition-colors">
+                        Quick-Apply →
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CATEGORY 2: REACH -->
+                <div class="space-y-2.5 pt-1">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-[#3D6E8E] text-[#F2F8F1] text-[10px] font-bold uppercase tracking-wider">Reach</span>
+                    <span class="text-[10px] font-semibold text-[#162C46]/65">Competitive global pool</span>
+                  </div>
+
+                  <!-- Card 3 -->
+                  <div class="p-3.5 rounded-2xl bg-white border border-[#162C46]/20 shadow-2xs space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <span class="text-[10px] font-bold text-[#3D6E8E]">Codathon · Global</span>
+                        <h4 class="font-bold text-sm text-[#162C46] leading-snug">Apple Swift Student Challenge</h4>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-full bg-[#3D6E8E]/15 text-[#3D6E8E] text-[11px] font-bold shrink-0">64% Fit</span>
+                    </div>
+                    <p class="text-[11px] text-[#162C46]/80 leading-relaxed">
+                      Requires packaging retinal inference UI into an interactive 3-min Swift Playground.
+                    </p>
+                    <div class="pt-1 flex items-center justify-between">
+                      <span class="text-[10px] font-bold text-[#162C46]/70">✓ Eligible (Age 13+ · Solo)</span>
+                      <button onclick="launchQuickApply('swift')" class="px-2.5 py-1 rounded-lg bg-[#162C46] hover:bg-[#E5383B] text-[#F2F8F1] text-[11px] font-bold transition-colors">
+                        Quick-Apply →
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Card 4 -->
+                  <div class="p-3.5 rounded-2xl bg-white border border-[#162C46]/20 shadow-2xs space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <span class="text-[10px] font-bold text-[#3D6E8E]">Innovation · Global</span>
+                        <h4 class="font-bold text-sm text-[#162C46] leading-snug">Microsoft Imagine Cup Jr.</h4>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-full bg-[#3D6E8E]/15 text-[#3D6E8E] text-[11px] font-bold shrink-0">61% Fit</span>
+                    </div>
+                    <p class="text-[11px] text-[#162C46]/80 leading-relaxed">
+                      Strong AI-for-Accessibility alignment; emphasizes concept deck clarity.
+                    </p>
+                    <div class="pt-1 flex items-center justify-between">
+                      <span class="text-[10px] font-bold text-[#162C46]/70">✓ Eligible (Age 13–18 · Global)</span>
+                      <button onclick="launchQuickApply('india_ai')" class="px-2.5 py-1 rounded-lg bg-[#162C46] hover:bg-[#E5383B] text-[#F2F8F1] text-[11px] font-bold transition-colors">
+                        Quick-Apply →
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CATEGORY 3: MOONSHOT -->
+                <div class="space-y-2.5 pt-1 pb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-[#E5383B] text-[#F2F8F1] text-[10px] font-bold uppercase tracking-wider">Moonshot</span>
+                    <span class="text-[10px] font-semibold text-[#162C46]/65">Prestige 10/10 · Selective</span>
+                  </div>
+
+                  <!-- Card 5 -->
+                  <div class="p-3.5 rounded-2xl bg-white border border-[#E5383B]/40 shadow-2xs space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <span class="text-[10px] font-bold text-[#E5383B]">Research Grant · International</span>
+                        <h4 class="font-bold text-sm text-[#162C46] leading-snug">MIT THINK Scholars Program</h4>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-full bg-[#E5383B]/15 text-[#E5383B] text-[11px] font-bold shrink-0">28% Fit</span>
+                    </div>
+                    <p class="text-[11px] text-[#162C46]/80 leading-relaxed">
+                      Ultra-selective; judges prioritize novel scientific methodology &amp; clear next-phase budget.
+                    </p>
+                    <div class="pt-1 flex items-center justify-between">
+                      <span class="text-[10px] font-bold text-[#162C46]/70">✓ Eligible (High School)</span>
+                      <button onclick="launchQuickApply('mit_think')" class="px-2.5 py-1 rounded-lg bg-[#162C46] hover:bg-[#E5383B] text-[#F2F8F1] text-[11px] font-bold transition-colors">
+                        Quick-Apply →
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ========================================================= -->
+              <!-- PHONE TAB 2: QUICK-APPLY ARTIFACT REWRITER                -->
+              <!-- ========================================================= -->
+              <div id="phone-view-quickapply" class="hidden flex-1 overflow-y-auto phone-scroll p-4 space-y-3.5 bg-[#F2F8F1]">
+                <!-- Target Selector -->
+                <div class="space-y-1.5">
+                  <label for="qa-target-select" class="text-[10px] font-bold uppercase tracking-wider text-[#3D6E8E] block">
+                    Target Opportunity Rubric
+                  </label>
+                  <select id="qa-target-select" onchange="updateQuickApplyDraft(this.value)" class="w-full rounded-xl bg-white border-2 border-[#162C46] px-3 py-2 text-xs font-bold text-[#162C46] focus:outline-none">
+                    <option value="iris">IRIS National Science Fair (250w Abstract)</option>
+                    <option value="india_ai">India AI Impact Festival (150w Pitch)</option>
+                    <option value="swift">Apple Swift Student Challenge (150w Tech Note)</option>
+                    <option value="mit_think">MIT THINK Scholars (200w Proposal)</option>
+                  </select>
+                </div>
+
+                <!-- Active Rubric Weights Pill Box -->
+                <div id="qa-rubric-pills" class="p-3 rounded-xl bg-[#A8D5D8]/45 border border-[#162C46]/15 space-y-1.5">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#162C46]">Extracted Judging Rubric</span>
+                  <div id="qa-rubric-tags" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- Rewritten Output Box -->
+                <div class="p-3.5 rounded-2xl bg-white border-2 border-[#162C46] space-y-2.5">
+                  <div class="flex items-center justify-between border-b border-[#162C46]/10 pb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#E5383B]">Tailored Draft</span>
+                    <span id="qa-word-count" class="px-2 py-0.5 rounded bg-[#162C46] text-[#F2F8F1] text-[10px] font-bold">
+                      118 / 250 words
+                    </span>
+                  </div>
+                  <p id="qa-draft-body" class="text-xs text-[#162C46] leading-relaxed"></p>
+                </div>
+
+                <!-- Fact-Lock Guardrail Footer -->
+                <div class="p-3 rounded-xl bg-[#162C46] text-[#F2F8F1] flex items-center justify-between text-[11px]">
+                  <span class="font-semibold text-[#A8D5D8]">✓ Zero-Hallucination Verified</span>
+                  <button onclick="switchPhoneTab('matches')" class="font-bold underline hover:text-[#E5383B]">
+                    ← Back to Matches
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: FEATURES & 3-STEP ENGINE PROCESS (6 cols) -->
+        <div class="lg:col-span-6 space-y-9">
+          <div class="space-y-3">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#A8D5D8]">How the Engine Works</span>
+            <h2 class="font-sans font-bold text-4xl sm:text-5xl leading-[1.08] tracking-tight text-[#F2F8F1]">
+              built like a filter,
+              <span class="block mt-1">
+                <span class="marker-block marker-block-coral">
+                  <span class="editorial-italic text-5xl sm:text-6xl text-[#F2F8F1]">
+                    tuned to win.
+                  </span>
+                </span>
+              </span>
+            </h2>
+            <p class="text-sm sm:text-base text-[#F2F8F1]/80 leading-relaxed pt-2">
+              Tap through the live phone preview on the left: switch between Aarav’s categorized matches and the <strong class="text-[#A8D5D8]">Quick-Apply</strong> rewriter to see one project adapt to four completely different judging rubrics.
+            </p>
+          </div>
+
+          <!-- 3-Step Process Cards -->
+          <div class="space-y-5">
+            <!-- Step 01 -->
+            <div class="p-5 rounded-2xl bg-[#F2F8F1]/6 border border-[#A8D5D8]/25 flex gap-4">
+              <div class="w-9 h-9 rounded-xl bg-[#A8D5D8] text-[#162C46] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                01
+              </div>
+              <div class="space-y-1">
+                <h3 class="font-bold text-lg text-[#F2F8F1]">Deterministic Eligibility Gate</h3>
+                <p class="text-xs sm:text-sm text-[#F2F8F1]/75 leading-relaxed">
+                  Hard-filters 300+ competitions by age, grade level, country/region restrictions, and solo vs. team rules before ranking begins—so you never waste time on contests you cannot enter.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 02 -->
+            <div class="p-5 rounded-2xl bg-[#F2F8F1]/6 border border-[#A8D5D8]/25 flex gap-4">
+              <div class="w-9 h-9 rounded-xl bg-[#3D6E8E] text-[#F2F8F1] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                02
+              </div>
+              <div class="space-y-1">
+                <h3 class="font-bold text-lg text-[#F2F8F1]">Non-Random Chance Categorization</h3>
+                <p class="text-xs sm:text-sm text-[#F2F8F1]/75 leading-relaxed">
+                  Scores your project skills and metrics against each competition’s evaluation criteria, grouping your feed into <span class="text-[#A8D5D8] font-bold">Perfect Fit</span>, <span class="text-[#A8D5D8] font-bold">Reach</span>, and <span class="text-[#E5383B] font-bold">Moonshot</span> tiers.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 03 -->
+            <div class="p-5 rounded-2xl bg-[#F2F8F1]/6 border border-[#A8D5D8]/25 flex gap-4">
+              <div class="w-9 h-9 rounded-xl bg-[#E5383B] text-[#F2F8F1] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                03
+              </div>
+              <div class="space-y-1">
+                <h3 class="font-bold text-lg text-[#F2F8F1]">Fact-Locked Quick-Apply Rewriter</h3>
+                <p class="text-xs sm:text-sm text-[#F2F8F1]/75 leading-relaxed">
+                  Re-angles your verified Master Vault artifact to emphasize what each jury rewards most—strictly obeying word limits with zero fabricated claims.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 3: THE BOTTLENECK VS SPRINGBOARD (TRANSPARENT PAPER BG)       -->
+  <!-- ===================================================================== -->
+  <section id="bottleneck" class="relative bg-transparent py-24 sm:py-32">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10">
+      <div class="max-w-2xl mb-14 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#3D6E8E]">Why We Built This</span>
+        <h2 class="font-sans font-bold text-4xl sm:text-5xl leading-[1.08] tracking-tight text-[#162C46]">
+          the old way is
+          <span class="marker-block">
+            <span class="editorial-italic text-5xl sm:text-6xl text-[#162C46]">broken.</span>
+          </span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 lg:gap-10">
+        <!-- Old Way Card -->
+        <div class="p-8 rounded-2xl bg-[#F2F8F1] border-2 border-[#162C46]/25 space-y-5">
+          <span class="inline-block px-3 py-1 rounded-lg bg-[#162C46]/10 text-[#162C46] text-xs font-bold uppercase tracking-wider">
+            Without Springboard
+          </span>
+          <h3 class="font-bold text-2xl text-[#162C46]">40 open tabs &amp; generic essays</h3>
+          <ul class="space-y-3.5 text-sm text-[#162C46]/85">
+            <li class="flex items-start gap-3">
+              <span class="text-[#E5383B] font-bold">✕</span>
+              <span>Opportunities scattered across Devpost, Unstop, school bulletins, and obscure PDFs.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-[#E5383B] font-bold">✕</span>
+              <span>Discovering on page 4 of the rules that a contest is restricted to another region or age bracket.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-[#E5383B] font-bold">✕</span>
+              <span>Rewriting the exact same 200-word project summary from scratch for every single deadline.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Springboard Way Card -->
+        <div class="p-8 rounded-2xl bg-[#F2F8F1] border-2 border-[#162C46] shadow-lg space-y-5">
+          <span class="inline-block px-3 py-1 rounded-lg bg-[#E5383B] text-[#F2F8F1] text-xs font-bold uppercase tracking-wider">
+            With Springboard
+          </span>
+          <h3 class="font-bold text-2xl text-[#162C46]">One vault. Targeted leverage.</h3>
+          <ul class="space-y-3.5 text-sm text-[#162C46]">
+            <li class="flex items-start gap-3">
+              <span class="text-[#3D6E8E] font-bold">✓</span>
+              <span><strong>300+ structured listings</strong> normalized with age, region, team size, and prestige tiers.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-[#3D6E8E] font-bold">✓</span>
+              <span><strong>Transparent win-fit tiers</strong> so you balance safe local wins with global moonshots.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-[#3D6E8E] font-bold">✓</span>
+              <span><strong>One-click rubric adaptation</strong> grounded strictly in your verified Master Portfolio.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 4: DATABASE & MASTER VAULT SCOPE (SOLID SLATE BLUE #3D6E8E)   -->
+  <!-- ===================================================================== -->
+  <section id="vault" class="relative bg-[#3D6E8E] text-[#F2F8F1] py-24 sm:py-32 border-y-2 border-[#162C46]">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6">
+        <div class="space-y-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#A8D5D8]">Curated Database Scope</span>
+          <h2 class="font-sans font-bold text-4xl sm:text-5xl leading-[1.08] tracking-tight text-[#F2F8F1]">
+            every arena where students
+            <span class="block mt-1">
+              <span class="marker-block marker-block-mint">
+                <span class="editorial-italic text-5xl sm:text-6xl text-[#162C46]">
+                  compete &amp; ship.
+                </span>
+              </span>
+            </span>
+          </h2>
+        </div>
+        <p class="text-sm text-[#F2F8F1]/90 max-w-md leading-relaxed">
+          Every entry in Springboard’s database is tagged with evaluation criteria and ideal candidate profiles—not just a title and a link.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-[#F2F8F1] text-[#162C46] border-2 border-[#162C46] space-y-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#E5383B]">Hackathons &amp; Codathons</span>
+          <h3 class="font-bold text-lg">Build &amp; Ship Sprints</h3>
+          <p class="text-xs text-[#162C46]/80 leading-relaxed">
+            Apple Swift Student Challenge, Smart India Hackathon, Stanford TreeHacks, PennApps, USACO, picoCTF.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#F2F8F1] text-[#162C46] border-2 border-[#162C46] space-y-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#3D6E8E]">Science Fairs &amp; STEM</span>
+          <h3 class="font-bold text-lg">Original Research</h3>
+          <p class="text-xs text-[#162C46]/80 leading-relaxed">
+            Regeneron ISEF, Regeneron STS, IRIS National Fair, Breakthrough Junior Challenge, Stockholm Junior Water Prize.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#F2F8F1] text-[#162C46] border-2 border-[#162C46] space-y-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#E5383B]">Essays &amp; Humanities</span>
+          <h3 class="font-bold text-lg">Writing &amp; Policy Prizes</h3>
+          <p class="text-xs text-[#162C46]/80 leading-relaxed">
+            John Locke Essay Competition, Scholastic Art &amp; Writing, The Concord Review, Queen’s Commonwealth Essay.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#F2F8F1] text-[#162C46] border-2 border-[#162C46] space-y-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#3D6E8E]">Venture &amp; Pitch</span>
+          <h3 class="font-bold text-lg">Student Startups</h3>
+          <p class="text-xs text-[#162C46]/80 leading-relaxed">
+            Conrad Challenge, Diamond Challenge, Blue Ocean Entrepreneurship, Wharton Global Youth, TiE Young Entrepreneurs.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#F2F8F1] text-[#162C46] border-2 border-[#162C46] space-y-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#E5383B]">Fellowships &amp; Grants</span>
+          <h3 class="font-bold text-lg">Selective Cohorts</h3>
+          <p class="text-xs text-[#162C46]/80 leading-relaxed">
+            Research Science Institute (RSI), MITES, ISRO YUVIKA, NYAS Junior Academy, Emergent Ventures, Diana Award.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#F2F8F1] text-[#162C46] border-2 border-[#162C46] space-y-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#3D6E8E]">Robotics &amp; Quant</span>
+          <h3 class="font-bold text-lg">Hardware &amp; Trading</h3>
+          <p class="text-xs text-[#162C46]/80 leading-relaxed">
+            FIRST Robotics, World Robot Olympiad, Ready Trader Go, MIT PokerBots, AWS DeepRacer League.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 5: EARLY ACCESS CTA (TRANSPARENT PAPER BG)                    -->
+  <!-- ===================================================================== -->
+  <section id="waitlist" class="relative bg-transparent py-24 sm:py-32">
+    <div class="max-w-3xl mx-auto px-6 sm:px-10 text-center">
+      <div class="p-8 sm:p-14 rounded-3xl bg-[#F2F8F1] border-2 border-[#162C46] shadow-xl space-y-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#A8D5D8] text-[#162C46] text-xs font-bold uppercase tracking-wider">
+          Early Access · Student &amp; Counselor Beta
+        </span>
+
+        <h2 class="font-sans font-bold text-4xl sm:text-5xl leading-[1.08] tracking-tight text-[#162C46]">
+          one master vault.
+          <span class="block mt-1">
+            <span class="marker-block">
+              <span class="editorial-italic text-5xl sm:text-6xl text-[#162C46]">
+                every right door open.
+              </span>
+            </span>
+          </span>
+        </h2>
+
+        <p class="text-sm sm:text-base text-[#162C46]/80 max-w-xl mx-auto leading-relaxed">
+          Join the Springboard beta to test the live eligibility filter, match ranking engine, and Quick-Apply artifact rewriter on your own projects.
+        </p>
+
+        <form onsubmit="handleWaitlistSubmit(event)" class="max-w-md mx-auto pt-2 flex flex-col sm:flex-row gap-3">
+          <input
+            id="waitlist-email"
+            type="email"
+            required
+            placeholder="you@school.edu"
+            class="flex-1 px-4 py-3.5 rounded-xl bg-white border-2 border-[#162C46] text-sm font-medium text-[#162C46] placeholder:text-[#162C46]/45 focus:outline-none focus:border-[#E5383B]"
+          />
+          <button type="submit" class="px-6 py-3.5 rounded-xl bg-[#E5383B] hover:bg-[#cf2d30] text-[#F2F8F1] font-bold text-sm transition-colors shrink-0">
+            Join Beta →
+          </button>
+        </form>
+
+        <p id="waitlist-msg" class="hidden text-xs font-bold text-[#3D6E8E] pt-1"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solid Midnight Navy Footer Strip -->
+  <footer class="bg-[#162C46] text-[#F2F8F1] py-10 border-t border-[#3D6E8E]/30">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F2F8F1]/80">
+      <div class="flex items-center gap-2.5">
+        <span class="font-bold text-[#F2F8F1] text-base">Springboard</span>
+        <span>·</span>
+        <span>The Common App for Student Competitions &amp; Honors</span>
+      </div>
+      <div class="flex items-center gap-7">
+        <a href="#engine" class="hover:text-[#A8D5D8] transition-colors">Engine</a>
+        <a href="#bottleneck" class="hover:text-[#A8D5D8] transition-colors">Why Springboard</a>
+        <a href="#vault" class="hover:text-[#A8D5D8] transition-colors">Database</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const quickApplyPresets = {
+      iris: {
+        rubric: ["Scientific Rigor 35%", "Clinical Validation 35%", "Novelty 30%"],
+        wordCount: "112 / 250 words",
+        draft: "Diabetic retinopathy screening in low-resource clinics is bottlenecked by specialist scarcity and cloud dependency. LumenSight evaluates whether an INT8-quantized MobileNetV3 model deployed offline on low-cost smartphones achieves clinical-grade sensitivity without internet connectivity. Evaluated across 420 anonymized fundus images and benchmarked on a 2GB RAM Android device, LumenSight achieved 93.4% sensitivity and 91.8% specificity at 310ms inference latency, demonstrating viable point-of-care triage."
+      },
+      india_ai: {
+        rubric: ["Social Impact 40%", "Edge Feasibility 30%", "Scalability 30%"],
+        wordCount: "98 / 150 words",
+        draft: "Over 70% of rural clinics lack immediate ophthalmology access, delaying preventable blindness detection. LumenSight turns any entry-level smartphone into an offline retinal screening assistant. Running completely on-device in 310ms without mobile data, our pilot tested 420 fundus scans with 93.4% sensitivity—enabling community health workers to flag high-risk patients in seconds at zero recurring cloud cost."
+      },
+      swift: {
+        rubric: ["Swift/CoreML Execution 40%", "Interactive UX 30%", "Clarity 30%"],
+        wordCount: "94 / 150 words",
+        draft: "LumenSight is an interactive Swift Playground demonstrating real-time, offline retinal screening powered by CoreML. Users step through a guided fundus capture simulation, inspect live Grad-CAM saliency overlays highlighting microaneurysms, and test on-device quantized inference under 310ms—showing how mobile machine learning brings diagnostic triage to disconnected clinics."
+      },
+      mit_think: {
+        rubric: ["Research Methodology 40%", "Technical Feasibility 35%", "Next-Phase Plan 25%"],
+        wordCount: "106 / 200 words",
+        draft: "Current smartphone fundus adapters suffer from motion blur and domain shift when compressed for edge hardware. Building on our preliminary 93.4% sensitivity benchmark across 420 fundus scans (310ms on-device latency), our proposed MIT THINK investigation tests illumination-invariant contrastive pretraining and 3D-printed optical alignment attachments to stabilize field image quality across primary care clinics."
+      }
+    };
+
+    function switchPhoneTab(tabName) {
+      const matchesView = document.getElementById('phone-view-matches');
+      const qaView = document.getElementById('phone-view-quickapply');
+      const matchesBtn = document.getElementById('phone-tab-matches');
+      const qaBtn = document.getElementById('phone-tab-quickapply');
+
+      if (tabName === 'matches') {
+        matchesView.classList.remove('hidden');
+        qaView.classList.add('hidden');
+        matchesBtn.classList.add('bg-[#E5383B]', 'text-[#F2F8F1]');
+        matchesBtn.classList.remove('text-[#F2F8F1]/75');
+        qaBtn.classList.remove('bg-[#E5383B]', 'text-[#F2F8F1]');
+        qaBtn.classList.add('text-[#F2F8F1]/75');
+      } else {
+        matchesView.classList.add('hidden');
+        qaView.classList.remove('hidden');
+        qaBtn.classList.add('bg-[#E5383B]', 'text-[#F2F8F1]');
+        qaBtn.classList.remove('text-[#F2F8F1]/75');
+        matchesBtn.classList.remove('bg-[#E5383B]', 'text-[#F2F8F1]');
+        matchesBtn.classList.add('text-[#F2F8F1]/75');
+      }
+    }
+
+    function updateQuickApplyDraft(presetKey) {
+      const data = quickApplyPresets[presetKey] || quickApplyPresets.iris;
+      const tagsContainer = document.getElementById('qa-rubric-tags');
+      tagsContainer.innerHTML = data.rubric
+        .map(tag => `<span class="px-2 py-0.5 rounded bg-[#F2F8F1] border border-[#162C46]/20 text-[10px] font-bold text-[#162C46]">${tag}</span>`)
+        .join('');
+      document.getElementById('qa-word-count').textContent = data.wordCount;
+      document.getElementById('qa-draft-body').textContent = data.draft;
+    }
+
+    function launchQuickApply(presetKey) {
+      const select = document.getElementById('qa-target-select');
+      select.value = presetKey;
+      updateQuickApplyDraft(presetKey);
+      switchPhoneTab('quickapply');
+    }
+
+    function handleWaitlistSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('waitlist-email');
+      const msg = document.getElementById('waitlist-msg');
+      if (!input.value.trim()) return;
+      msg.textContent = `✓ You're on the Springboard early-access list (${input.value.trim()}).`;
+      msg.classList.remove('hidden');
+      input.value = '';
+    }
+
+    // Initialize default Quick-Apply draft on load
+    updateQuickApplyDraft('iris');
+  </script>
+</body>
+</html>
